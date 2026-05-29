@@ -1,0 +1,28 @@
+{
+  "experiment_name": "qwen3_legal_lora_kept_full",
+  "mode": "lora_kept_full",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "output_dir": "experiments/lora_filter/outputs/qwen3_legal_lora_kept_full",
+  "train_file": "experiments/lora_filter/data/legal_train.jsonl",
+  "eval_file": "experiments/lora_filter/data/legal_dev.jsonl",
+  "model": {
+    "chat_template_mode": "qwen_non_thinking",
+    "torch_dtype": "bfloat16",
+    "trust_remote_code": true,
+    "load_in_4bit": false
+  },
+  "lora": {
+    "warm_start_adapter": "experiments/lora_filter/outputs/qwen3_legal_lora_only/final_adapter"
+  },
+  "training": {
+    "num_train_epochs": 1.0,
+    "learning_rate": 0.00002,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "max_seq_length": 2048,
+    "logging_steps": 10,
+    "save_steps": 200,
+    "eval_steps": 200,
+    "bf16": true
+  }
+}
